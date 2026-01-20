@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>شحن جواهر فري فاير مجاناً 💎</title>
+    <style>
+        body { background: #0c0c0c; color: white; font-family: 'Arial', sans-serif; text-align: center; direction: rtl; }
+        .header { background: #ffcc00; color: black; padding: 20px; font-weight: bold; font-size: 24px; box-shadow: 0 5px 15px rgba(255, 204, 0, 0.4); }
+        .container { margin-top: 50px; background: #1a1a1a; display: inline-block; padding: 30px; border-radius: 15px; border: 2px solid #ffcc00; }
+        input { padding: 12px; width: 250px; border-radius: 5px; border: 1px solid #444; background: #222; color: white; margin: 10px 0; font-size: 16px; }
+        .btn { background: #e74c3c; color: white; padding: 15px 40px; border: none; border-radius: 8px; font-size: 20px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn:hover { background: #ff0000; transform: scale(1.05); }
+        
+        /* شاشة القفشة */
+        #trap {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .scare-text { font-size: 45px; color: #ff0000; font-weight: bold; margin-bottom: 20px; }
+        .insult { font-size: 25px; color: #fff; }
+        .emoji { font-size: 100px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div id="ui">
+        <div class="header">💎 مركز شحن الجواهر المعتمد 2026 💎</div>
+        <div class="container">
+            <h2 style="color: #ffcc00;">احصل على 5000 جوهرة فوراً</h2>
+            <p>أدخل الـ Player ID الخاص بك:</p>
+            <input type="number" id="playerID" placeholder="مثال: 123456789"><br>
+            <p>اختر نوع الجهاز:</p>
+            <select style="padding: 10px; width: 275px; background: #222; color: white; border-radius: 5px;">
+                <option>Android</option>
+                <option>iPhone (iOS)</option>
+            </select><br><br>
+            <button class="btn" onclick="startTrap()">تأكيد الشحن الآن 🔥</button>
+        </div>
+        <p style="margin-top: 20px; color: #666;">سيتم إرسال الجواهر خلال 5 دقائق من التأكيد.</p>
+    </div>
+
+    <div id="trap">
+        <div class="emoji">🤡</div>
+        <div class="scare-text">صدقت يا مغفل؟</div>
+        <div class="insult">حسابك راح يا شحات!</div>
+        <p style="color: #ffcc00; font-size: 20px; margin-top: 30px;">"آسر بيمسي عليك وبيقولك مفيش حاجة ببلاش"</p>
+    </div>
+
+    <script>
+        function startTrap() {
+            let id = document.getElementById('playerID').value;
+            if(id.length < 5) {
+                alert("برجاء إدخال ID صحيح!");
+                return;
+            }
+            // إيهام الضحية بالتحميل
+            document.querySelector('.btn').innerText = "...جاري الاتصال بالسيرفر";
+            setTimeout(() => {
+                document.getElementById('ui').style.display = 'none';
+                document.getElementById('trap').style.display = 'flex';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
+
